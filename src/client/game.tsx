@@ -127,7 +127,6 @@ export const App = () => {
     <div className="min-h-screen bg-gray-100 px-4 py-8 text-gray-900">
       <div className="mx-auto max-w-5xl">
 
-        {/* Header */}
         <header className="mb-8 text-center">
           <h1 className="text-4xl font-bold">
             🔥 The Subreddit Vibe Check
@@ -138,7 +137,6 @@ export const App = () => {
           </p>
         </header>
 
-        {/* Search */}
         <div className="rounded-xl bg-white p-5 shadow">
           <div className="flex flex-col gap-3 sm:flex-row">
             <input
@@ -147,7 +145,7 @@ export const App = () => {
               onChange={(e) => setSubreddit(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
-                  fetchPosts();
+                  void fetchPosts();
                 }
               }}
               placeholder="Enter subreddit, e.g. technology"
@@ -155,7 +153,9 @@ export const App = () => {
             />
 
             <button
-              onClick={fetchPosts}
+              onClick={() => {
+                void fetchPosts();
+              }}
               disabled={loading}
               className="rounded-lg bg-orange-600 px-6 py-3 font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
             >
@@ -170,10 +170,8 @@ export const App = () => {
           )}
         </div>
 
-        {/* Results */}
         {posts.length > 0 && (
           <>
-            {/* Overall Vibe */}
             <div className="mt-6 rounded-xl bg-white p-6 text-center shadow">
               <p className="text-sm uppercase tracking-wide text-gray-500">
                 r/{posts[0]?.subreddit}
@@ -199,10 +197,7 @@ export const App = () => {
               </p>
             </div>
 
-            {/* Summary Cards */}
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-
-              {/* Positive */}
               <div className="rounded-xl bg-white p-5 text-center shadow">
                 <div className="text-3xl">😊</div>
 
@@ -215,7 +210,6 @@ export const App = () => {
                 </div>
               </div>
 
-              {/* Neutral */}
               <div className="rounded-xl bg-white p-5 text-center shadow">
                 <div className="text-3xl">😐</div>
 
@@ -228,7 +222,6 @@ export const App = () => {
                 </div>
               </div>
 
-              {/* Negative */}
               <div className="rounded-xl bg-white p-5 text-center shadow">
                 <div className="text-3xl">😞</div>
 
@@ -240,10 +233,8 @@ export const App = () => {
                   Negative
                 </div>
               </div>
-
             </div>
 
-            {/* Posts */}
             <div className="mt-6 space-y-3">
               {posts.map((post) => (
                 <article
@@ -251,7 +242,6 @@ export const App = () => {
                   className="rounded-xl bg-white p-5 shadow"
                 >
                   <div className="flex items-start justify-between gap-4">
-
                     <div className="min-w-0">
                       <h3 className="font-semibold leading-6">
                         {post.title}
@@ -269,11 +259,9 @@ export const App = () => {
                     >
                       {post.sentiment}
                     </span>
-
                   </div>
 
                   <div className="mt-3 flex flex-wrap gap-4 text-sm text-gray-500">
-
                     <span>
                       💬 Sentiment score: {post.sentimentScore}
                     </span>
@@ -285,7 +273,6 @@ export const App = () => {
                     <span>
                       u/{post.author}
                     </span>
-
                   </div>
 
                   {post.url && (
@@ -303,7 +290,6 @@ export const App = () => {
             </div>
           </>
         )}
-
       </div>
     </div>
   );
